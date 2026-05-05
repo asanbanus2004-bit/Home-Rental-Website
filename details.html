@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<title>House Details</title>
+<style>
+body { background-color:#f2f2f2; }
+.img{width:650px;height:500px;padding-right:40px;float:right;}
+.det { font-size:25px; margin-left:100px;padding:45px; }
+</style>
+<body>
+
+<div class="det">
+   <div class="img">
+    <img id="image" height="450" width="650">
+  </div>
+  <h2 id="title"></h2>
+  <p id="details"></p>
+
+  <h3>Contact Details</h3>
+  <p id="contact"></p>
+  
+<button id="bookBtn">Book now</button>
+
+  <a href="index.php"><button>Back to Home</button></a>
+</div>
+</body>
+
+<script>
+// Get ID
+const id = new URLSearchParams(window.location.search).get("id");
+
+// Data for 12 houses
+const houses = {
+  1:{
+    title: "Modern 2BHK House",
+    image: "img12.jpg",
+    details: "Location:Chennai <br> Rent:15,000/- <br> Advance:75,000/-",
+    contact: "+91 9283758934"
+  },
+  2:{
+    title: "Luxury 2BHK",
+    image: "img13.jpg",
+    details: "Location: Madurai <br> Rent:17,000/- <br> Advance: 85,000/-",
+  
+    contact: "+91 9876543210"
+  },
+  3:{
+    title: "Budget 2BHK",
+    image: "img14.jpg",
+    details: "Location: Coimbatore <br> Rent: 8,000/- <br> Advance: 40,000/-",
+        contact: "+91 9123456789"
+  },
+  4:{
+    title: "Budget 2BHK",
+    image: "img16.jpg",
+    details: "Location: Trichy <br> Rent: 7,000/- <br> Advance: 35,000/-",
+    contact: "+91 9123456711"
+  },
+  5:{
+    title: "Budget 2BHK",
+    image: "img18.jpg",
+    details: "Location: Madurai <br> Rent: 7,000/- <br> Advance: 35,000/-",
+    contact: "+91 9123456789"
+  },
+  6:{
+    title: "Budget 2BHK",
+    image: "img20.jpg",
+    details: "Location: Chennai <br> Rent: 15,000/- <br> Advance: 80,000/-",
+    contact: "+91 9123413789"
+  },
+  7:{
+    title: "Budget 2BHK",
+    image: "himg3.jpg",
+    details: "Location: Trichy <br> Rent: 18,000/- <br> Advance: 0,000/-",
+    contact: "+91 9157456789"
+  },
+  8:{
+    title: "Budget 2BHK",
+    image: "himg4.jpg",
+    details: "Location: Coimbatore <br> Rent: 20,000/- <br> Advance: 1,00,000/-",
+    contact: "+91 9123496789"
+  },
+  9:{
+    title: "Budget 2BHK",
+    image: "himg5.jpg",
+    details: "Location: Madurai <br> Rent: 20,000/- <br> Advance:1,00,000/-",
+    contact: "+91 9123499789"
+  },
+  10:{
+    title: "Budget 2BHK",
+    image: "himg6.jpg",
+    details: "Location: Chennai <br> Rent: 12,000/- <br> Advance: 50,000/-",
+    contact: "+91 9123356789"
+  },
+  11:{
+    title: "Budget 2BHK",
+    image: "himg7.jpg",
+    details: "Location: Coimbatore <br> Rent: 17,000/- <br> Advance: 50,000/-",
+    contact: "+91 9123450089"
+  },
+  12:{
+    title: "Budget 2BHK",
+    image: "himg8.jpg",
+    details: "Location: Trichy <br> Rent: 18,000/- <br> Advance: 50,000/-",
+    contact: "+91 9123452289"
+  }
+};
+  // (rest same)
+$(document).ready(function(){
+
+  // ✅ Show house details (ONLY ONCE)
+  const house = houses[id];
+
+  $("#title").html(house.title);
+  $("#image").attr("src",house.image);
+  $("#details").html(house.details);
+  $("#contact").html(house.contact);
+
+  // ✅ Check booking status
+  const booked = localStorage.getItem("booked_" + id);
+
+  if (booked === "true") {
+    $("#bookBtn")
+      .text("ALREADY BOOKED")
+      .prop("disabled",true)
+      .css({
+        "color": "red",
+        "cursor": "not-allowed"
+      });
+  }
+
+  // ✅ Book button click (ONLY THIS BUTTON)
+  $("#bookBtn").click(function(){
+
+    // Save booking
+    localStorage.setItem("booked_" + id, "true");
+
+    alert("The Home was booked!");
+
+    $(this)
+      .text("ALREADY BOOKED")
+      .prop("disabled", true)
+      .css({
+        "background-color": "red",
+        "cursor": "not-allowed"
+      });
+  }); 
+
+});
+</script>
+</html>
